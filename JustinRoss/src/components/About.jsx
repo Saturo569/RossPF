@@ -1,4 +1,4 @@
-import doom from '../assets/doom.png';
+import doom from '../assets/DOOMROSS.png';
 
 
 const infos = [
