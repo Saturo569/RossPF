@@ -63,6 +63,7 @@ h3,
 .about,
 .projects,
 .skills,
+.contact,
 .profile {
   background-color: var(--bg);
   background-image:
@@ -82,7 +83,8 @@ h3,
 
 .about,
 .projects,
-.skills {
+.skills,
+.contact {
   background-color: var(--bg-alt);
 }
 
@@ -534,6 +536,68 @@ h3,
   transition: 0.3s ease;
 }
 
+.contact {
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-text {
+  max-width: 480px;
+  margin-bottom: 28px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--text-soft);
+}
+
+.contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 480px;
+}
+
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  font-size: 15px;
+  color: var(--text);
+  text-decoration: none;
+  background-color: rgba(31, 61, 43, 0.45);
+  border: 1px solid rgba(201, 162, 39, 0.4);
+  transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+.contact-link svg {
+  font-size: 22px;
+  color: var(--gold);
+}
+
+.contact-link small {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+.contact-link:hover {
+  border-color: var(--gold);
+}
+
+.footer-note {
+  margin-top: auto;
+  padding-top: 40px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--text-soft);
+}
+
+
+
 @media (min-width: 768px) {
   html {
     scroll-snap-type: none;
@@ -581,6 +645,7 @@ h3,
   .about,
   .projects,
   .skills,
+  .contact,
   .profile {
     margin-left: var(--sidebar-w);
     scroll-margin-top: 0;
