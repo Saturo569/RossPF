@@ -520,6 +520,20 @@ h3,
   border-color: var(--gold);
 }
 
+.skills,
+.contact {
+  min-height: calc(100svh - var(--bar-h));
+  scroll-margin-top: var(--bar-h);
+}
+
+.skills h1,
+.contact h1 {
+  font-size: clamp(28px, 8vw, 40px);
+  color: var(--gold);
+  margin-bottom: 24px;
+  transition: 0.3s ease;
+}
+
 @media (min-width: 768px) {
   html {
     scroll-snap-type: none;
@@ -561,17 +575,6 @@ h3,
     flex: 0 0 auto;
     overflow-y: auto;
     min-height: 0;
-  }
-
-  .music {
-    display: block;
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
-  }
-
-  .song-lists {
-    max-height: 100%;
   }
 
   .home,
@@ -674,11 +677,33 @@ h3,
     padding: 8px 18px;
     font-size: clamp(14px, 1.4vw, 18px);
   }
+
+  .skills,
+  .contact {
+    min-height: 100vh;
+    scroll-margin-top: 0;
+    padding: 80px 40px;
+  }
+
+  .skills h1,
+  .contact h1 {
+    font-size: clamp(36px, 4vw, 56px);
+  }
+
+  .skill-list {
+    gap: 12px;
+  }
+  
 }
 
 @media (min-width: 1200px) {
   .home {
     padding: 80px max(40px, 6vw);
+  }
+
+  .skills,
+  .contact {
+    padding: 100px max(40px, 6vw);
   }
 }
 
@@ -760,10 +785,9 @@ h3,
     transition: none !important;
   }
 
-    .doom img,
-    .doom::before,
-    .doom::after{
-        animation: none;
-    }
+  .doom img,
+  .doom::before,
+  .doom::after {
+    animation: none;
+  }
 }
-

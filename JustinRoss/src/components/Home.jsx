@@ -21,7 +21,7 @@ const word = {
     opacity: 1,
     y: 0,
     filter: "blur(0px)",
-    transition: { duration: 0.01, ease: "easeOut" },
+    transition: { duration: 0.1, ease: "easeOut" },
   },
 };
 
@@ -61,10 +61,11 @@ function Home() {
           style={{ "--img": `url(${doom})` }}
           initial={{ opacity: 0, x: 60 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, delay: 1.2, ease: "easeOut" }}
+          transition={{ duration: 0.8, delay: 1.2, ease: "easeOut"}}
         >
-          <img src={doom} alt="Ross wearing a Dr Doom mask" />
+          <img src={doom} alt="DR. ROSS" />
 
+        
         </motion.div>
       </section>
     </>
