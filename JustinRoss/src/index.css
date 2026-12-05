@@ -468,6 +468,90 @@ h3,
   padding: 30px 20px;
 }
 
+.project-intro {
+  max-width: 480px;
+  margin-bottom: 28px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--text-soft);
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  max-width: 560px;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ang frame na may gintong sulok */
+.project-frame {
+  position: relative;
+  padding: 10px;
+  background-color: rgba(31, 61, 43, 0.45);
+  border: 1px solid rgba(201, 162, 39, 0.4);
+  transition: border-color 0.3s ease;
+}
+
+.project-frame::before,
+.project-frame::after {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--gold);
+}
+
+.project-frame::before {
+  top: -6px;
+  left: -6px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.project-frame::after {
+  right: -6px;
+  bottom: -6px;
+  border-left: none;
+  border-top: none;
+}
+
+.project-frame img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover; /* hindi nababanat ang litrato */
+}
+
+.project-card:hover .project-frame {
+  border-color: var(--gold-hover);
+}
+
+.project-step {
+  margin-top: 6px;
+  font-size: 12px;
+  letter-spacing: 4px;
+  color: var(--gold);
+}
+
+.project-card h3 {
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  color: var(--text);
+}
+
+.project-card p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+
 .skills {
   padding: 30px 20px;
 }
@@ -567,7 +651,9 @@ h3,
   text-decoration: none;
   background-color: rgba(31, 61, 43, 0.45);
   border: 1px solid rgba(201, 162, 39, 0.4);
-  transition: border-color 0.3s ease, color 0.3s ease;
+  transition:
+    border-color 0.3s ease,
+    color 0.3s ease;
 }
 
 .contact-link svg {
@@ -595,8 +681,6 @@ h3,
   letter-spacing: 2px;
   color: var(--text-soft);
 }
-
-
 
 @media (min-width: 768px) {
   html {
@@ -758,7 +842,14 @@ h3,
   .skill-list {
     gap: 12px;
   }
-  
+}
+
+@media (min-width: 1000px) {
+  .project-grid {
+    grid-template-columns: repeat(3, 1fr);
+    max-width: none;
+    gap: 32px;
+  }
 }
 
 @media (min-width: 1200px) {
@@ -805,6 +896,13 @@ h3,
   .w-big {
     font-size: 220px;
   }
+
+  .project-card h3 {
+    font-size: 20px;
+  }
+  .project-card p {
+    font-size: 16px;
+  }
 }
 
 @media (min-width: 2000px) {
@@ -839,6 +937,16 @@ h3,
   }
   .w-big {
     font-size: 220px;
+  }
+
+  .project-card h3 {
+    font-size: 26px;
+  }
+  .project-card p {
+    font-size: 20px;
+  }
+  .project-step {
+    font-size: 15px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
