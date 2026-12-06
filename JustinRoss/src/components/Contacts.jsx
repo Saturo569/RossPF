@@ -22,7 +22,7 @@ const item = {
 export default function Contacts() {
   return (
     <section className="contact" id="contact">
-      <h2 className="section-title">Contact Me</h2>
+      <h1 className="section-title">Contact Me</h1>
 
       <motion.p
         className="contact-text"
@@ -31,7 +31,7 @@ export default function Contacts() {
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
       >
-        Open for projects, collaboration, or just a hello.
+        Open projects or just say hello
       </motion.p>
 
       <motion.div
@@ -59,8 +59,8 @@ export default function Contacts() {
           </motion.a>
         ))}
       </motion.div>
-
-      <p className="footer-note">© {new Date().getFullYear()} Justin Ross</p>
+      
+      <p className="footer-note"> <p>Being brillant is not enough, you still need to work hard</p> - Justin Ross</p>
     </section>
   )
 }
