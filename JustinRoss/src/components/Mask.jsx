@@ -37,7 +37,7 @@ const card = {
 export default function Mask() {
   return (
     <section className="projects" id="projects">
-      <h1>Projects</h1>
+      <h1>DR DOOM'S MASK</h1>
 
       <p className="project-intro">
         How I made my Dr Doom mask, step by step.

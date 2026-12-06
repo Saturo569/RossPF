@@ -406,6 +406,81 @@ h3,
   gap: 18px;
 }
 
+.about-frame {
+  position: relative;
+  flex-shrink: 0; /* hindi napipiga ng text */
+  width: min(70vw, 260px);
+  margin: 0;
+  padding: 10px 10px 0;
+  background-color: rgba(31, 61, 43, 0.45);
+  border: 1px solid rgba(201, 162, 39, 0.4);
+  box-shadow: 0 0 40px rgba(46, 91, 60, 0.35); /* berdeng glow */
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.about-frame::before,
+.about-frame::after {
+  content: "";
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--gold);
+  transition:
+    width 0.3s ease,
+    height 0.3s ease;
+  pointer-events: none;
+}
+
+.about-frame::before {
+  top: -7px;
+  left: -7px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.about-frame::after {
+  right: -7px;
+  bottom: -7px;
+  border-left: none;
+  border-top: none;
+}
+
+.about-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: top center;
+  border: 0;
+  border-radius: 0;
+}
+
+.about-frame figcaption {
+  margin: 10px -10px 0; /* abot hanggang gilid ng frame */
+  padding: 10px 12px;
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-align: center;
+  color: var(--gold);
+  background-color: rgba(0, 0, 0, 0.45);
+  border-top: 1px solid rgba(201, 162, 39, 0.4);
+}
+
+.about-frame:hover {
+  border-color: var(--gold-hover);
+  box-shadow: 0 0 56px rgba(46, 91, 60, 0.5);
+}
+
+.about-frame:hover::before,
+.about-frame:hover::after {
+  width: 40px;
+  height: 40px;
+}
+
 .picture {
   width: 60%;
   max-width: 240px;
@@ -466,6 +541,10 @@ h3,
 
 .projects {
   padding: 30px 20px;
+}
+
+.projects h1:hover {
+  color: var(--gold-hover);
 }
 
 .project-intro {
@@ -556,13 +635,6 @@ h3,
   padding: 30px 20px;
 }
 
-.skills h1 {
-  font-size: clamp(28px, 8vw, 40px);
-  color: var(--gold);
-  margin-bottom: 24px;
-  transition: 0.3s ease;
-}
-
 .skills h1:hover {
   color: var(--gold-hover);
 }
@@ -612,6 +684,7 @@ h3,
   scroll-margin-top: var(--bar-h);
 }
 
+.projects h1,
 .skills h1,
 .contact h1 {
   font-size: clamp(28px, 8vw, 40px);
@@ -775,6 +848,14 @@ h3,
     gap: 48px;
   }
 
+  .about-frame {
+    width: min(34%, 340px);
+  }
+
+  .about-frame figcaption {
+    font-size: 12px;
+  }
+
   .picture {
     width: 40%;
     max-width: 320px;
@@ -897,6 +978,16 @@ h3,
     font-size: 220px;
   }
 
+  .about-frame {
+    width: min(30%, 400px);
+    padding: 12px 12px 0;
+  }
+
+  .about-frame figcaption {
+    margin: 12px -12px 0;
+    font-size: 13px;
+  }
+
   .project-card h3 {
     font-size: 20px;
   }
@@ -937,6 +1028,15 @@ h3,
   }
   .w-big {
     font-size: 220px;
+  }
+
+  .about-frame {
+    width: min(26%, 560px);
+  }
+
+  .about-frame figcaption {
+    padding: 14px;
+    font-size: 16px;
   }
 
   .project-card h3 {

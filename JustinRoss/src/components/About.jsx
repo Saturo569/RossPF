@@ -1,3 +1,4 @@
+import { motion } from 'motion/react'
 import doom from '../assets/DOOMROSS.png';
 
 
@@ -13,7 +14,17 @@ function About(){
             <section className="about" id="about">
                 <div className="about-me">
                     <div className="about-top">
-                        <img src={doom} alt="Dr doom" className="picture"/>
+                        
+                        <motion.figure
+                            className="about-frame"
+                            initial={{ opacity: 0, x: -40 }}
+                            whileInView={{ opacity: 1, x: 0 }}
+                            viewport={{ once: true, amount: 0.3 }}
+                            transition={{ duration: 0.6, ease: 'easeOut' }}
+                        >
+                            <img src={doom} alt="Ross wearing a handmade Dr Doom mask" width="640" height="800" />
+                            <figcaption>ROSS · DR DOOM BUILD</figcaption>
+                        </motion.figure>
 
                         <div className="about-text">
                             <h1>Justin Ross Estacio</h1>
