@@ -1,7 +1,7 @@
 import { motion } from 'motion/react'
 import phase1 from '../assets/phase 1.jpg'
 import phase2 from '../assets/phase 2.jpg'
-import phase3 from '../assets/phase 3.jpg'
+import phase3 from '../assets/Phase 3.jpg'
 
 const steps = [
   {
