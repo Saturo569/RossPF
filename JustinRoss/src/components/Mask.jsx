@@ -1,25 +1,25 @@
 import { motion } from 'motion/react'
-import step1 from '../assets/DOOMROSS.png'
-import step2 from '../assets/DOOMROSS.png'
-import step3 from '../assets/DOOMROSS.png'
+import phase1 from '../assets/phase 1.jpg'
+import phase2 from '../assets/phase 2.jpg'
+import phase3 from '../assets/phase 3.jpg'
 
 const steps = [
   {
-    img: step1,
-    title: 'Planning and Pattern',
-    text: 'Short description of how I planned and cut the base of the mask.',
+    img: phase1,
+    title: '1ST Layer: Base',
+    text: 'I printed pattern and paste it on folder using glue then assembled using b7000 glue.',
     alt: 'Pattern and base of the Dr Doom mask',
   },
   {
-    img: step2,
-    title: 'Building the Shape',
-    text: 'Short description of how I built up the shape and details.',
+    img: phase2,
+    title: '2ND Layer: More detailed',
+    text: 'I put epoxy hardener to make it more durable, then I add the 2nd layer pattern to make it more sharp and detailed.',
     alt: 'Dr Doom mask being built',
   },
   {
-    img: step3,
-    title: 'Paint and Finish',
-    text: 'Short description of how I painted and finished the mask.',
+    img: phase3,
+    title: '3RD and Final Layer: Black paint and Silver paint',
+    text: 'I painted black first, then sprayed silver paint so it become more Dr Doom mask.',
     alt: 'Finished Dr Doom mask',
   },
 ]
@@ -67,7 +67,7 @@ export default function Mask() {
               />
             </div>
 
-            <span className="project-step">STEP 0{i + 1}</span>
+            <span className="project-step">PHASE 0{i + 1}</span>
             <h3>{step.title}</h3>
             <p>{step.text}</p>
           </motion.article>
