@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import {faXmark, faBars, faHouse, faCircleInfo, faMasksTheater, faCode, faPhone} from '@fortawesome/free-solid-svg-icons';
+import {faXmark, faBars, faHouse, faCircleInfo, faHeart, faMasksTheater, faCode, faPhone} from '@fortawesome/free-solid-svg-icons';
 import { motion, AnimatePresence } from "motion/react"
 
 const anchors = [
     { href: '#home', label: 'Home', icon: faHouse },
     { href: '#about', label: 'About me', icon: faCircleInfo},
+    { href: '#favorites', label: 'Favorites', icon: faHeart },
     { href: '#projects', label: 'My Mask', icon: faMasksTheater},
     { href: '#skills', label: 'My Skills', icon: faCode},
     { href: '#contact', label: 'Contact me', icon: faPhone}

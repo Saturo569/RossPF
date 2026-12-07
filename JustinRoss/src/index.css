@@ -539,6 +539,203 @@ h3,
   color: var(--text-soft);
 }
 
+.fav-intro {
+  max-width: 480px;
+  margin-bottom: 32px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--text-soft);
+}
+
+.fav-category {
+  margin-bottom: 44px;
+}
+
+/* ulo ng bawat kategorya */
+.fav-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.fav-head::after {
+  /* linya na papunta sa kanan */
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(201, 162, 39, 0.5), transparent);
+}
+
+.fav-num {
+  font-size: 13px;
+  letter-spacing: 4px;
+  color: var(--gold);
+}
+
+.fav-head svg {
+  font-size: 18px;
+  color: var(--gold);
+}
+
+.fav-head h2 {
+  font-size: clamp(20px, 5vw, 28px);
+  font-weight: 400;
+  letter-spacing: 3px;
+  color: var(--text);
+}
+
+/* PHONE: pahalang na hilera na puwedeng i-swipe */
+.fav-list {
+  --card-w: 150px;
+  display: flex;
+  gap: 16px;
+  padding: 12px 0 18px; /* may espasyo para sa hover lift at glow */
+  margin: 0;
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(201, 162, 39, 0.5) transparent;
+}
+
+.fav-card {
+  flex: 0 0 var(--card-w);
+  scroll-snap-align: start;
+}
+
+/* ang frame ng larawan */
+.fav-art {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: var(--ratio, 2 / 3);
+  background: radial-gradient(
+    circle at 50% 30%,
+    rgba(46, 91, 60, 0.6),
+    rgba(11, 13, 12, 0.95)
+  );
+  border: 1px solid rgba(201, 162, 39, 0.4);
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.fav-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 64px;
+  color: rgba(201, 162, 39, 0.25);
+}
+
+.fav-art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+/* dilim sa ibaba para mabasa ang numero */
+.fav-art::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 40%;
+  z-index: 1;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+  pointer-events: none;
+}
+
+/* gintong sulok sa itaas-kaliwa na lumalaki kapag hover */
+.fav-art::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 2;
+  width: 18px;
+  height: 18px;
+  border-top: 2px solid var(--gold);
+  border-left: 2px solid var(--gold);
+  transition:
+    width 0.3s ease,
+    height 0.3s ease;
+  pointer-events: none;
+}
+
+.fav-rank {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 2;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--gold);
+}
+
+.fav-name {
+  margin-top: 10px;
+  font-size: 13px;
+  letter-spacing: 2px;
+  line-height: 1.4;
+  color: var(--text);
+  transition: color 0.3s ease;
+}
+
+.fav-card:hover .fav-art {
+  border-color: var(--gold-hover);
+  box-shadow: 0 0 28px rgba(46, 91, 60, 0.55);
+}
+
+.fav-card:hover .fav-art img {
+  transform: scale(1.08);
+}
+
+.fav-card:hover .fav-art::after {
+  width: 30px;
+  height: 30px;
+}
+
+.fav-card:hover .fav-name {
+  color: var(--gold-hover);
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (min-width: 768px) {
+  .fav-list {
+    --card-w: 180px;
+    gap: 20px;
+  }
+
+  .fav-name {
+    font-size: 14px;
+  }
+}
+
+/* LAPTOP: nakalatag na ang lima nang magkakatabi */
+@media (min-width: 1200px) {
+  .fav-category {
+    margin-bottom: 64px;
+  }
+
+  .fav-list {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 24px;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+
+  .fav-card {
+    flex: none;
+  }
+}
+
 .projects {
   padding: 30px 20px;
 }
@@ -736,8 +933,8 @@ h3,
 }
 
 .contact-link span {
-  min-width: 0;                   
-  overflow-wrap: anywhere;        
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .contact-link small {
@@ -897,6 +1094,15 @@ h3,
     font-size: clamp(18px, 2vw, 26px);
   }
 
+  .fav-list {
+    --card-w: 180px;
+    gap: 20px;
+  }
+
+  .fav-name {
+    font-size: 14px;
+  }
+
   .projects {
     padding: 40px;
   }
@@ -942,6 +1148,22 @@ h3,
 @media (min-width: 1200px) {
   .home {
     padding: 80px max(40px, 6vw);
+  }
+
+   .fav-category {
+    margin-bottom: 64px;
+  }
+
+  .fav-list {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 24px;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+
+  .fav-card {
+    flex: none;
   }
 
   .skills,
@@ -1045,6 +1267,22 @@ h3,
     font-size: 16px;
   }
 
+  .fav-head h2 {
+    font-size: 40px;
+  }
+  .fav-list {
+    gap: 36px;
+  }
+  .fav-fallback {
+    font-size: 120px;
+  }
+  .fav-name {
+    font-size: 20px;
+  }
+  .fav-rank {
+    font-size: 15px;
+  }
+
   .project-card h3 {
     font-size: 26px;
   }
@@ -1055,6 +1293,35 @@ h3,
     font-size: 15px;
   }
 }
+
+
+.favorites {
+  padding: 30px 20px;
+  background-color: var(--bg-alt);
+}
+
+.favorites h1 {
+  font-size: clamp(28px, 8vw, 40px);
+  color: var(--gold);
+  margin-bottom: 24px;
+}
+
+@media (min-width: 768px) {
+  .favorites {
+    margin-left: var(--sidebar-w);   /* iwas sa sidebar */
+    padding: 40px;
+  }
+
+  .favorites h1 {
+    font-size: clamp(36px, 4vw, 56px);
+  }
+}
+
+@media (min-width: 1200px) {
+  .favorites {
+    padding: 80px max(40px, 6vw);    /* mas maluwag na gilid = mas maliit na cards */
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -1062,6 +1329,10 @@ h3,
 
   * {
     transition: none !important;
+  }
+
+  .fav-art img {
+    transition: none;
   }
 
   .doom img,
