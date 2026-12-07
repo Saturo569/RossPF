@@ -6,7 +6,7 @@ import { faGithub, faFacebook } from '@fortawesome/free-brands-svg-icons'
 const contacts = [
   { label: 'Email', text: 'justinross.estacio@cvsu.edu.ph', href: 'mailto:justinross.estacio@cvsu.edu.ph', icon: faEnvelope, external: false },
   { label: 'GitHub', text: 'Saturo569', href: 'https://github.com/Saturo569', icon: faGithub, external: true },
-  { label: 'Facebook', text: 'Your Name', href: 'https://facebook.com/your-profile', icon: faFacebook, external: true },
+  { label: 'Facebook', text: 'Justin Ross Estacio', href: 'https://www.facebook.com/tintincannotsleep', icon: faFacebook, external: true },
 ]
 
 const list = {
