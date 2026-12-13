@@ -31,7 +31,7 @@ export default function Skills() {
               variants={list}
               initial="hidden"
               whileInView="show"
-              viewport={{ once: true, amount: 0.4 }}
+              viewport={{ once: false, amount: 0.3 }}
               >
                 {ability.skills.map((skill) => 
                     <motion.span 

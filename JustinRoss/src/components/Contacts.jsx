@@ -1,6 +1,6 @@
 import { motion } from 'motion/react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faEnvelope } from '@fortawesome/free-solid-svg-icons'
+import { faEnvelope, faArrowUp } from '@fortawesome/free-solid-svg-icons'
 import { faGithub, faFacebook } from '@fortawesome/free-brands-svg-icons'
 
 const contacts = [
@@ -59,8 +59,30 @@ export default function Contacts() {
           </motion.a>
         ))}
       </motion.div>
-      
-      <p className="footer-note"> <p>Being brillant is not enough, you still need to work hard</p> - Justin Ross</p>
+
+      <motion.footer
+        className="footer-bar"
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: false, amount: 0.3 }}
+        transition={{ duration: 0.5, ease: 'easeOut' }}
+      >
+        <p className="footer-note">
+          “Being brilliant is not enough, you still need to work hard.”
+          <span>- Justin Ross</span>
+        </p>
+
+        <motion.a
+          href="#home"
+          className="to-top"
+          aria-label="Back to top"
+          whileHover={{ y: -4 }}
+          whileTap={{ scale: 0.92 }}
+        >
+          <FontAwesomeIcon icon={faArrowUp} />
+          <span>TOP</span>
+        </motion.a>
+      </motion.footer>
     </section>
   )
 }

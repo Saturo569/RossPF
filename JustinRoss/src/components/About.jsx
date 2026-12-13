@@ -19,7 +19,7 @@ function About(){
                             className="about-frame"
                             initial={{ opacity: 0, x: -40 }}
                             whileInView={{ opacity: 1, x: 0 }}
-                            viewport={{ once: true, amount: 0.3 }}
+                            viewport={{ once: false, amount: 0.3 }}
                             transition={{ duration: 0.6, ease: 'easeOut' }}
                         >
                             <img src={doom} alt="Ross wearing a handmade Dr Doom mask" width="640" height="800" />

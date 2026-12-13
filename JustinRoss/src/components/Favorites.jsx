@@ -79,7 +79,7 @@ export default function Favorites() {
             className="fav-head"
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.8 }}
+            viewport={{ once: false, amount: 0.3 }}
             transition={{ duration: 0.5, ease: 'easeOut' }}
           >
             <span className="fav-num">0{c + 1}</span>
@@ -93,7 +93,7 @@ export default function Favorites() {
             variants={list}
             initial="hidden"
             whileInView="show"
-            viewport={{ once: true, amount: 0.15 }}
+            viewport={{ once: false, amount: 0.3 }}
           >
             {items.map(({ name, img }, i) => (
               <motion.li className="fav-card" key={name} variants={card} whileHover={{ y: -8 }}>
